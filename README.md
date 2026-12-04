@@ -1,5 +1,7 @@
 # KWB Comfort Online Bridge for Home Assistant
 
+[![Open your Home Assistant instance and show the add add-on repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fybrock%2Fkwb_bridge)
+
 A **Home Assistant Add-on** (and standalone Docker/Python bridge) that integrates **KWB pellet / biomass boilers** (tested on **KWB Easyfire / Comfort 3**) into Home Assistant via the **KWB Comfort Online** cloud portal ([www.comfort-online.com](https://www.comfort-online.com)) and **MQTT Auto-Discovery**.
 
 ## Why this add-on?
@@ -28,6 +30,12 @@ Unlike integrations that connect locally over **Modbus TCP** or serial interface
 - An MQTT broker running in Home Assistant (such as the official **Mosquitto broker** add-on) and the **MQTT integration** configured.
 
 ### Steps
+
+Click the button below to add this repository directly to your Home Assistant Add-on Store:
+
+[![Open your Home Assistant instance and show the add add-on repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fybrock%2Fkwb_bridge)
+
+Or add it manually:
 
 1. In Home Assistant, go to **Settings → Add-ons → Add-on Store**.
 2. Click the **⋮** menu (top right) → **Repositories**.
