@@ -1,0 +1,43 @@
+configuration:
+  kwb_email:
+    name: Comfort Online Email
+    description: Email address used to sign in to comfort-online.com.
+  kwb_password:
+    name: Comfort Online Password
+    description: Password for your comfort-online.com account.
+  kwb_plant:
+    name: Plant Identifier
+    description: Value of the 'plant=' URL parameter on comfort-online.com (plain or URL-encoded).
+  kwb_language:
+    name: Portal Language
+    description: Language segment used in comfort-online.com URLs (en, fr, de, it).
+  page_boiler:
+    name: Boiler Page Parameter (optional)
+    description: Override the 'name=' URL parameter for the Boiler page. Leave empty for language default.
+  page_heating_circuit:
+    name: Heating Circuit 1 Page Parameter (optional)
+    description: Override the 'name=' URL parameter for Heating Circuit 1. Set to 'none' to disable.
+  page_dhw:
+    name: Domestic Hot Water Page Parameter (optional)
+    description: Override the 'name=' URL parameter for Domestic Hot Water. Set to 'none' to disable.
+  device_name:
+    name: Device Name
+    description: Display name of the boiler device in Home Assistant.
+  base_topic:
+    name: MQTT Base Topic
+    description: Base MQTT topic prefix (e.g., kwb/easyfire).
+  mqtt_host:
+    name: MQTT Broker Host
+    description: Hostname or IP address of your MQTT broker (default 'core-mosquitto').
+  mqtt_port:
+    name: MQTT Broker Port
+    description: TCP port of your MQTT broker (default 1883).
+  mqtt_user:
+    name: MQTT Username
+    description: Optional MQTT username.
+  mqtt_pass:
+    name: MQTT Password
+    description: Optional MQTT password.
+  poll_interval:
+    name: Polling Interval (seconds)
+    description: How often to poll Comfort Online for updated values (30 to 3600 seconds).

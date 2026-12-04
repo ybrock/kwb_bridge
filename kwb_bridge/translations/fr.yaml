@@ -1,0 +1,43 @@
+configuration:
+  kwb_email:
+    name: E-mail Comfort Online
+    description: Adresse e-mail utilisée pour se connecter à comfort-online.com.
+  kwb_password:
+    name: Mot de passe Comfort Online
+    description: Mot de passe de votre compte comfort-online.com.
+  kwb_plant:
+    name: Identifiant de l'installation (plant)
+    description: Valeur du paramètre d'URL 'plant=' sur comfort-online.com (texte brut ou encodé URL).
+  kwb_language:
+    name: Langue du portail
+    description: Langue utilisée dans les URLs de comfort-online.com (en, fr, de, it).
+  page_boiler:
+    name: Paramètre de page Chaudière (optionnel)
+    description: Remplace le paramètre 'name=' pour la page Chaudière. Laisser vide pour la valeur par défaut.
+  page_heating_circuit:
+    name: Paramètre de page Circuit de chauffage 1 (optionnel)
+    description: Remplace le paramètre 'name=' pour le Circuit de chauffage 1. Mettre 'none' pour désactiver.
+  page_dhw:
+    name: Paramètre de page Chauffe-eau (optionnel)
+    description: Remplace le paramètre 'name=' pour le Chauffe-eau. Mettre 'none' pour désactiver.
+  device_name:
+    name: Nom de l'appareil
+    description: Nom affiché de la chaudière dans Home Assistant.
+  base_topic:
+    name: Topic MQTT de base
+    description: Préfixe de topic MQTT (ex. kwb/easyfire).
+  mqtt_host:
+    name: Hôte du broker MQTT
+    description: Nom d'hôte ou adresse IP de votre broker MQTT (par défaut 'core-mosquitto').
+  mqtt_port:
+    name: Port du broker MQTT
+    description: Port TCP de votre broker MQTT (par défaut 1883).
+  mqtt_user:
+    name: Utilisateur MQTT
+    description: Nom d'utilisateur MQTT (optionnel).
+  mqtt_pass:
+    name: Mot de passe MQTT
+    description: Mot de passe MQTT (optionnel).
+  poll_interval:
+    name: Intervalle de sondage (secondes)
+    description: Fréquence d'interrogation de Comfort Online (entre 30 et 3600 secondes).

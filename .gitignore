@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local secrets & session files
+kwb_cookies.json
+.env
+options.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

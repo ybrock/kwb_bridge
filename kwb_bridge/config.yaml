@@ -1,0 +1,39 @@
+name: "KWB Comfort Online Bridge"
+description: "Cloud read/write MQTT bridge for KWB boilers via Comfort Online (www.comfort-online.com)"
+version: "1.1.0"
+slug: "kwb_bridge"
+url: "https://github.com/YOUR_GITHUB_USERNAME/kwb_bridge"
+init: false
+arch:
+  - aarch64
+  - amd64
+options:
+  kwb_email: ""
+  kwb_password: ""
+  kwb_plant: ""
+  kwb_language: "en"
+  page_boiler: ""
+  page_heating_circuit: ""
+  page_dhw: ""
+  device_name: "KWB Easyfire"
+  base_topic: "kwb/easyfire"
+  mqtt_host: "core-mosquitto"
+  mqtt_port: 1883
+  mqtt_user: ""
+  mqtt_pass: ""
+  poll_interval: 120
+schema:
+  kwb_email: email
+  kwb_password: password
+  kwb_plant: str
+  kwb_language: "list(en|fr|de|it)"
+  page_boiler: "str?"
+  page_heating_circuit: "str?"
+  page_dhw: "str?"
+  device_name: str
+  base_topic: str
+  mqtt_host: str
+  mqtt_port: port
+  mqtt_user: "str?"
+  mqtt_pass: "password?"
+  poll_interval: "int(30,3600)"

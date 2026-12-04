@@ -1,0 +1,299 @@
+# Sample Home Assistant Lovelace Dashboard for KWB Easyfire (Comfort Online Bridge)
+# Uses only built-in Home Assistant cards (no custom HACS cards required).
+# Adjust entity IDs if you changed `device_name` from the default "KWB Easyfire"
+# or assigned the device to an area that prefixes entity IDs.
+
+views:
+  - title: KWB Boiler
+    path: kwb-easyfire
+    icon: mdi:fire
+    type: sections
+    max_columns: 3
+    badges:
+      - type: entity
+        entity: sensor.kwb_easyfire_boiler_status
+        name: Status
+        icon: mdi:fire
+        color: deep-orange
+      - type: entity
+        entity: sensor.kwb_easyfire_outdoor_temperature
+        name: Outdoor
+        color: light-blue
+      - type: entity
+        entity: sensor.kwb_easyfire_pellet_consumption
+        name: Pellets
+        color: amber
+      - type: entity
+        entity: sensor.kwb_easyfire_full_load_hours
+        name: Full Load
+        color: grey
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: KWB Easyfire Boiler
+            heading_style: title
+            icon: mdi:fire
+          - type: gauge
+            entity: sensor.kwb_easyfire_burner_power
+            name: Burner
+            min: 0
+            max: 100
+            needle: true
+            segments:
+              - from: 0
+                color: '#607d8b'
+              - from: 1
+                color: '#4caf50'
+              - from: 60
+                color: '#ff9800'
+              - from: 85
+                color: '#f44336'
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: gauge
+            entity: sensor.kwb_easyfire_boiler_temperature
+            name: Boiler
+            min: 20
+            max: 85
+            needle: true
+            segments:
+              - from: 20
+                color: '#2196f3'
+              - from: 50
+                color: '#4caf50'
+              - from: 70
+                color: '#ff9800'
+              - from: 78
+                color: '#f44336'
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: tile
+            entity: select.kwb_easyfire_system_mode
+            name: System Mode
+            icon: mdi:power
+            color: deep-orange
+            features:
+              - type: select-options
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: sensor.kwb_easyfire_boiler_target_temperature
+            name: Boiler Target
+            color: orange
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_boiler_pump
+            name: Boiler Pump
+            color: teal
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_return_temperature
+            name: Return Actual
+            color: blue
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_return_target_temperature
+            name: Return Target
+            color: light-blue
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Heating Circuit 1
+            heading_style: title
+            icon: mdi:radiator
+          - type: tile
+            entity: number.kwb_easyfire_heating_circuit_1_day_setpoint
+            name: Day Setpoint
+            icon: mdi:weather-sunny
+            color: amber
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: number.kwb_easyfire_heating_circuit_1_night_setpoint
+            name: Night Setpoint
+            icon: mdi:weather-night
+            color: indigo
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: select.kwb_easyfire_heating_circuit_1_program
+            name: Heating Program
+            icon: mdi:calendar-clock
+            color: blue-grey
+            features:
+              - type: select-options
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: sensor.kwb_easyfire_heating_circuit_1_flow_temperature
+            name: Flow Actual
+            color: red
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_heating_circuit_1_flow_target_temperature
+            name: Flow Target
+            color: orange
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_heating_circuit_1_state
+            name: Active Mode
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_heating_circuit_1_pump
+            name: Circuit Pump
+            color: teal
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_heating_circuit_1_mixer
+            name: Mixer Valve
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_heating_circuit_1_demand
+            name: Heat Demand
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Domestic Hot Water (DHW)
+            heading_style: title
+            icon: mdi:water-boiler
+          - type: gauge
+            entity: sensor.kwb_easyfire_hot_water_temperature
+            name: Tank Temperature
+            min: 20
+            max: 70
+            needle: true
+            segments:
+              - from: 20
+                color: '#2196f3'
+              - from: 42
+                color: '#4caf50'
+              - from: 54
+                color: '#ff9800'
+              - from: 62
+                color: '#f44336'
+            grid_options:
+              columns: 12
+              rows: 3
+          - type: tile
+            entity: select.kwb_easyfire_hot_water_quick_charge
+            name: Quick Charge
+            icon: mdi:lightning-bolt
+            color: amber
+            features:
+              - type: select-options
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: select.kwb_easyfire_hot_water_program
+            name: DHW Program
+            icon: mdi:calendar-clock
+            color: cyan
+            features:
+              - type: select-options
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: sensor.kwb_easyfire_hot_water_target_temperature
+            name: Current Target
+            color: orange
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_hot_water_pump
+            name: DHW Pump
+            color: teal
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_hot_water_demand
+            name: DHW Demand
+            color: deep-orange
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_easyfire_hot_water_min_temperature
+            name: Min Threshold
+            color: light-blue
+            grid_options:
+              columns: 6
+      - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: Charts & Consumption
+            heading_style: title
+            icon: mdi:chart-line
+          - type: history-graph
+            title: Temperatures (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.kwb_easyfire_boiler_temperature
+                name: Boiler
+              - entity: sensor.kwb_easyfire_return_temperature
+                name: Return
+              - entity: sensor.kwb_easyfire_hot_water_temperature
+                name: Hot Water
+              - entity: sensor.kwb_easyfire_heating_circuit_1_flow_temperature
+                name: HC1 Flow
+              - entity: sensor.kwb_easyfire_heating_circuit_1_flow_target_temperature
+                name: HC1 Flow Target
+              - entity: sensor.kwb_easyfire_outdoor_temperature
+                name: Outdoor
+            grid_options:
+              columns: 18
+          - type: history-graph
+            title: Modulation & Pump (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.kwb_easyfire_burner_power
+                name: Burner Power
+              - entity: sensor.kwb_easyfire_boiler_pump
+                name: Boiler Pump
+            grid_options:
+              columns: 18
+          - type: statistics-graph
+            title: Pellet Consumption / Day (7d)
+            days_to_show: 7
+            period: day
+            chart_type: bar
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.kwb_easyfire_pellet_consumption
+                name: Pellets (t)
+            grid_options:
+              columns: 18
+          - type: statistics-graph
+            title: Full Load Hours / Day (7d)
+            days_to_show: 7
+            period: day
+            chart_type: bar
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.kwb_easyfire_full_load_hours
+                name: Hours
+            grid_options:
+              columns: 18
+    cards: []
