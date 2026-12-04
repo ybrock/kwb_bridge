@@ -33,7 +33,7 @@ Unlike integrations that connect locally over **Modbus TCP** or serial interface
 2. Click the **⋮** menu (top right) → **Repositories**.
 3. Add this repository URL:
    ```text
-   https://github.com/YOUR_GITHUB_USERNAME/kwb_bridge
+   https://github.com/ybrock/kwb_bridge
    ```
 4. Reload the store, locate **KWB Comfort Online Bridge**, and click **Install**.
    *(Note: the first build installs Playwright and Chromium, which may take a few minutes depending on your hardware.)*

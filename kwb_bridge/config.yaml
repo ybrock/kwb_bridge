@@ -2,7 +2,7 @@ name: "KWB Comfort Online Bridge"
 description: "Cloud read/write MQTT bridge for KWB boilers via Comfort Online (www.comfort-online.com)"
 version: "1.1.0"
 slug: "kwb_bridge"
-url: "https://github.com/YOUR_GITHUB_USERNAME/kwb_bridge"
+url: "https://github.com/ybrock/kwb_bridge"
 init: false
 arch:
   - aarch64
